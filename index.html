@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eizza Nasir - A Journey Through Data, Markets & AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --karachi-gold: #D4AF37;
+            --dubai-azure: #0EA5E9;
+            --berlin-slate: #334155;
+            --ai-violet: #8B5CF6;
+            --cream: #FFFBF5;
+            --charcoal: #1E293B;
+            --soft-gray: #F1F5F9;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--soft-gray) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(212, 175, 55, 0.08) 100%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro-label {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--karachi-gold);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+        }
+
+        h1 strong {
+            font-weight: 600;
+            display: block;
+            background: linear-gradient(135deg, var(--karachi-gold), var(--dubai-azure), var(--ai-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lead {
+            font-size: 1.3rem;
+            color: #64748B;
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .journey-nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .journey-link {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--charcoal);
+            background: transparent;
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .journey-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--charcoal);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .journey-link:hover::before {
+            left: 0;
+        }
+
+        .journey-link:hover {
+            color: var(--cream);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeIn 2s ease-out 1s forwards, bounce 2s ease-in-out 2s infinite;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 0.5; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--charcoal);
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-marker {
+            position: absolute;
+            top: 8rem;
+            left: 2rem;
+            writing-mode: vertical-rl;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            opacity: 0.3;
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .chapter-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 6rem;
+            font-weight: 300;
+            opacity: 0.15;
+            position: absolute;
+            top: 5rem;
+            right: 2rem;
+            line-height: 1;
+        }
+
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 4px;
+            height: 3rem;
+            background: currentColor;
+        }
+
+        .karachi h2 { color: var(--karachi-gold); }
+        .karachi h2::before { background: var(--karachi-gold); }
+
+        .dubai h2 { color: var(--dubai-azure); }
+        .dubai h2::before { background: var(--dubai-azure); }
+
+        .berlin h2 { color: var(--berlin-slate); }
+        .berlin h2::before { background: var(--berlin-slate); }
+
+        .future h2 { color: var(--ai-violet); }
+        .future h2::before { background: var(--ai-violet); }
+
+        .story-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+        }
+
+        .story-text:first-of-type::first-letter {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4rem;
+            line-height: 0.8;
+            float: left;
+            margin: 0.1rem 0.2rem 0 0;
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: var(--soft-gray);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-left: 4px solid;
+            position: relative;
+        }
+
+        .karachi .highlight-box { border-color: var(--karachi-gold); }
+        .dubai .highlight-box { border-color: var(--dubai-azure); }
+        .berlin .highlight-box { border-color: var(--berlin-slate); }
+        .future .highlight-box { border-color: var(--ai-violet); }
+
+        .achievement {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .achievement-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 700;
+            color: white;
+        }
+
+        .karachi .achievement-icon { background: var(--karachi-gold); }
+        .dubai .achievement-icon { background: var(--dubai-azure); }
+        .berlin .achievement-icon { background: var(--berlin-slate); }
+        .future .achievement-icon { background: var(--ai-violet); }
+
+        .achievement-text {
+            flex: 1;
+        }
+
+        .achievement-text strong {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .pull-quote {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            line-height: 1.5;
+            font-style: italic;
+            margin: 4rem 0;
+            padding-left: 3rem;
+            border-left: 3px solid;
+            position: relative;
+        }
+
+        .karachi .pull-quote { border-color: var(--karachi-gold); color: var(--karachi-gold); }
+        .dubai .pull-quote { border-color: var(--dubai-azure); color: var(--dubai-azure); }
+        .berlin .pull-quote { border-color: var(--berlin-slate); color: var(--berlin-slate); }
+        .future .pull-quote { border-color: var(--ai-violet); color: var(--ai-violet); }
+
+        .karachi { background: linear-gradient(to bottom, var(--cream), #FFF9E6); }
+        .dubai { background: linear-gradient(to bottom, #F0F9FF, var(--cream)); }
+        .berlin { background: linear-gradient(to bottom, var(--soft-gray), var(--cream)); }
+        .future { 
+            background: linear-gradient(135deg, #F3E8FF 0%, var(--cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .future::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0;
+            border-top: 3px solid var(--ai-violet);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-category ul {
+            list-style: none;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #64748B;
+        }
+
+        .contact-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        .contact-section h2 {
+            color: var(--cream);
+            margin-bottom: 2rem;
+        }
+
+        .contact-section h2::before {
+            background: var(--cream);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-link {
+            color: var(--cream);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border: 2px solid var(--cream);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            background: var(--cream);
+            color: var(--charcoal);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--karachi-gold), var(--dubai-azure), var(--berlin-slate), var(--ai-violet));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid;
+        }
+
+        .timeline-item:nth-child(1)::before { border-color: var(--karachi-gold); }
+        .timeline-item:nth-child(2)::before { border-color: var(--dubai-azure); }
+        .timeline-item:nth-child(3)::before { border-color: var(--berlin-slate); }
+        .timeline-item:nth-child(4)::before { border-color: var(--ai-violet); }
+
+        .timeline-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-item .company {
+            font-weight: 500;
+            color: #64748B;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .lead { font-size: 1.1rem; }
+            .pull-quote { font-size: 1.5rem; padding-left: 1.5rem; }
+            .chapter-number { font-size: 4rem; }
+            section { padding: 5rem 1.5rem; }
+            .timeline { padding-left: 2rem; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="intro-label">Three Cities, One Journey</div>
+            <h1>
+                From Karachi to Dubai to Berlin<br>
+                <strong>A Story of Data, Innovation & AI</strong>
+            </h1>
+            <p class="lead">
+                Every career is a narrative. Mine traces a path through emerging markets and tech capitals, from analyzing risk in Pakistan's largest fintech to shaping pricing strategies for Europe's fashion leader, now partnering with Google's top global clients. This is the story of how curiosity about data became a passion for artificial intelligence.
+            </p>
+            <div class="journey-nav">
+                <a href="#karachi" class="journey-link">Chapter I: Karachi</a>
+                <a href="#dubai" class="journey-link">Chapter II: Dubai</a>
+                <a href="#berlin" class="journey-link">Chapter III: Berlin</a>
+                <a href="#future" class="journey-link">What's Next: AI</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </div>
+
+    <section id="karachi" class="karachi">
+        <div class="section-marker">2015—2022 | Karachi—Islamabad</div>
+        <div class="chapter-number">01</div>
+        <div class="content-wrapper fade-in">
+            <h2>Where Numbers Became Stories</h2>
+            
+            <p class="story-text">
+                It started in the lecture halls of LUMS, where I graduated with high merit in Accounting & Finance. But textbooks only told part of the story. The real education came when I joined Telenor's Easypaisa, Pakistan's largest fintech platform serving millions of users who were experiencing digital financial services for the first time.
+            </p>
+
+            <p class="story-text">
+                This wasn't just about building models—it was about protecting people. As a Risk Analyst, I developed fraud detection algorithms that recovered PKR 1.5 million and prevented tens of thousands in losses across hundreds of accounts. Each algorithm I built represented real families whose money was safer because data could tell us what human eyes might miss.
+            </p>
+
+            <div class="highlight-box">
+                <div class="achievement">
+                    <div class="achievement-icon">★</div>
+                    <div class="achievement-text">
+                        <strong>The Learning</strong>
+                        In emerging markets, technology isn't just convenient—it's transformative. I learned that the best analytics serve people first, business second. This principle would guide every role that followed.
+                    </div>
+                </div>
+            </div>
+
+            <p class="story-text">
+                When I moved to Daraz, the Alibaba-backed e-commerce giant across five South Asian markets, the scale multiplied. I led the refinement of operational forecasting models across Pakistan, Sri Lanka, Nepal, Bangladesh, and Myanmar, pushing accuracy to 90%. I established measurement committees that streamlined KPI tracking from 150+ metrics to 100 focused indicators, helping leadership see through the noise.
+            </p>
+
+            <p class="pull-quote">
+                "Data without context is just numbers. Context without action is just conversation. I learned to bridge both."
+            </p>
+        </div>
+    </section>
+
+    <section id="dubai" class="dubai">
+        <div class="section-marker">2022—2024 | Dubai</div>
+        <div class="chapter-number">02</div>
+        <div class="content-wrapper fade-in">
+            <h2>Building Products That Learn</h2>
+            
+            <p class="story-text">
+                Dubai taught me to think beyond analysis and into creation. At Bayut & Dubizzle, the MENA region's largest classifieds marketplace with 6 million active users, I transitioned from analyst to product manager. This was where data science met user experience, where machine learning models became features people actually used.
+            </p>
+
+            <p class="story-text">
+                I launched a CV search database that generated $500,000 in revenue, but the number that mattered more was the 20% improvement in job matching accuracy from the candidate recommendation ML model I drove. These weren't just product features—they were algorithms helping people find better opportunities faster.
+            </p>
+
+            <div class="highlight-box">
+                <div class="achievement">
+                    <div class="achievement-icon">⚡</div>
+                    <div class="achievement-text">
+                        <strong>Scaling Dubizzle Verified</strong>
+                        Grew user adoption from zero to over 1 million users by optimizing search UI/UX through rigorous A/B testing, increasing conversion by 11%
+                    </div>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">📊</div>
+                    <div class="achievement-text">
+                        <strong>Intelligent Pricing</strong>
+                        Built a regression-based pricing model analyzing location and demand dynamics that reduced user drop-offs by 50% while maximizing revenue by 40%
+                    </div>
+                </div>
+            </div>
+
+            <p class="story-text">
+                But perhaps most importantly, Dubai taught me how to lead. I mentored junior associates on research quality and category taxonomy, learning that great products emerge from great teams. The best insights come from collaboration, not isolation.
+            </p>
+
+            <p class="pull-quote">
+                "In Dubai, I discovered that the best products feel like magic to users but are built on rigorous data science behind the scenes."
+            </p>
+        </div>
+    </section>
+
+    <section id="berlin" class="berlin">
+        <div class="section-marker">2024—Present | Berlin</div>
+        <div class="chapter-number">03</div>
+        <div class="content-wrapper fade-in">
+            <h2>Optimizing at European Scale</h2>
+            
+            <p class="story-text">
+                Berlin represents the convergence of everything I'd learned. First at Zalando, Europe's leading fashion e-commerce platform with 10 billion euros in revenue and 51 million active users across 25 markets. As a Commercial Pricing Analyst for CEE markets, I wasn't just analyzing prices—I was orchestrating commercial strategy across diverse European economies.
+            </p>
+
+            <p class="story-text">
+                I owned pricing operations for four markets, improving forecast accuracy by 10% while protecting GMV delivery. I partnered with Retail, Marketing, and Commercial teams to align campaign mechanics, boosting campaign profitability by double digits. When I introduced new pricing KPIs that improved customer perception, the result was a 2 percentage point increase in Net Promoter Score—proof that better data leads to better experiences.
+            </p>
+
+            <div class="highlight-box">
+                <div class="achievement">
+                    <div class="achievement-icon">🎯</div>
+                    <div class="achievement-text">
+                        <strong>Cross-Functional Impact</strong>
+                        Supported weekly trading meetings with performance insights that enabled timely corrective actions, aligning retail, marketing, and commercial strategies
+                    </div>
+                </div>
+            </div>
+
+            <p class="story-text">
+                Now at Google, working with the Large Customer Sales team in Marketing, I'm at the intersection of technology and strategy at global scale. As an Analytical Consultant, I partner with Global Top 50 clients managing $10M+ annual revenue portfolios. I leverage SQL and market insights to drive search innovation, optimize LeadGen performance, and identify growth opportunities across EMEA.
+            </p>
+
+            <p class="story-text">
+                I'm the strategic advisor for Check24, one of Google's most significant global clients, driving growth through advanced search trend analysis and competitive benchmarking. Using SQL and Looker Studio, I build scalable analytical frameworks that forecast performance, track market share, and identify budget scaling opportunities. I develop data-driven budget pitches and auction insight models to guide C-level stakeholders on ROI targets in intensely competitive markets.
+            </p>
+
+            <p class="pull-quote">
+                "Working with Google's largest clients taught me that at true scale, every insight needs to be both technically sound and commercially actionable."
+            </p>
+        </div>
+    </section>
+
+    <section id="future" class="future">
+        <div class="section-marker">2025 & Beyond</div>
+        <div class="chapter-number">04</div>
+        <div class="content-wrapper fade-in">
+            <h2>The AI Chapter: What Excites Me Now</h2>
+            
+            <p class="story-text">
+                Every chapter of my journey has been about finding patterns in complexity—whether detecting fraud in Karachi, building ML recommendation systems in Dubai, or optimizing pricing algorithms in Berlin. But artificial intelligence represents something different: not just finding patterns, but teaching systems to learn them independently.
+            </p>
+
+            <p class="story-text">
+                I've spent years working with data. I've built models, optimized algorithms, and scaled solutions across emerging markets and European tech giants. But AI is where data science evolves into something more profound. It's where the models I've built can become systems that improve themselves, where the insights I've generated can become intelligence that generates its own insights.
+            </p>
+
+            <div class="highlight-box">
+                <div class="achievement">
+                    <div class="achievement-icon">🤖</div>
+                    <div class="achievement-text">
+                        <strong>Why AI Matters to Me</strong>
+                        I've seen firsthand how machine learning transformed job matching in Dubai. I've watched pricing algorithms reshape commercial strategy in Europe. Now I want to build the next generation of these systems—AI that doesn't just optimize existing processes but reimagines them entirely.
+                    </div>
+                </div>
+            </div>
+
+            <p class="story-text">
+                My experience spans the full lifecycle: from understanding business problems in Pakistan's fintech sector, to building product solutions in MENA's tech ecosystem, to driving strategy for global enterprise clients in Europe. I've worked with SQL, Python, and modern analytics tools. I've shipped ML models in production. I've presented to C-suite executives across three continents.
+            </p>
+
+            <p class="story-text">
+                But what drives me now isn't what I've done—it's what AI enables us to do next. I want to be at the frontier where commercial acumen meets cutting-edge technology. Where business strategy is informed by models that learn and adapt in real-time. Where the next generation of products don't just respond to user behavior but anticipate it.
+            </p>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Technical Foundation</h3>
+                    <ul>
+                        <li>SQL & Python</li>
+                        <li>Machine Learning</li>
+                        <li>Statistical Modeling</li>
+                        <li>GenAI & LLM-Assisted Coding</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Analytics & BI</h3>
+                    <ul>
+                        <li>Power BI & Tableau</li>
+                        <li>Google Analytics</li>
+                        <li>Looker Studio</li>
+                        <li>Advanced Excel & VBA</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Product & Strategy</h3>
+                    <ul>
+                        <li>Product Management</li>
+                        <li>A/B Testing & Experimentation</li>
+                        <li>Commercial Analytics</li>
+                        <li>Stakeholder Management</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Platforms</h3>
+                    <ul>
+                        <li>Jira & Confluence</li>
+                        <li>Miro & Figma</li>
+                        <li>R & Stata</li>
+                        <li>Cross-functional Leadership</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="pull-quote">
+                "I've built my career translating data into decisions. Now I want to build systems that translate intelligence into innovation."
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Lahore University of Management Sciences (LUMS)</h3>
+                    <div class="company">2015-2019 | Lahore, Pakistan</div>
+                    <p>B.Sc. (Hons) Accounting & Finance - Graduated with High Merit</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Telenor Group Pakistan → Daraz (Alibaba)</h3>
+                    <div class="company">2019-2022 | Islamabad & Karachi</div>
+                    <p>From risk analytics in fintech to strategy across 5 South Asian markets</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Bayut & Dubizzle (OLX Group)</h3>
+                    <div class="company">2022-2024 | Dubai, UAE</div>
+                    <p>Product Management: ML models, pricing optimization, 1M+ user growth</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Zalando SE → Google</h3>
+                    <div class="company">2024-Present | Berlin, Germany</div>
+                    <p>From CEE pricing strategy to partnering with Global Top 50 clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="content-wrapper">
+            <h2>Let's Connect</h2>
+            <p class="story-text" style="color: var(--cream); max-width: 600px; margin: 0 auto 2rem;">
+                Whether you're an admissions committee evaluating candidates who bring global perspective, or a recruiter seeking someone who bridges technical depth with commercial acumen, I'd love to continue this conversation.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:eizzanasir@gmail.com" class="contact-link">Email Me</a>
+                <a href="https://linkedin.com/in/eizzanasir" class="contact-link" target="_blank">LinkedIn</a>
+                <a href="tel:+4915731933713" class="contact-link">+49 157 3193 3713</a>
+            </div>
+            <p style="margin-top: 3rem; opacity: 0.6; font-size: 0.9rem;">Berlin, Germany | EU Blue Card Holder</p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.journey-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
